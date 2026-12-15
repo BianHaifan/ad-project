@@ -76,7 +76,7 @@ export class AuthClient {
 
   constructor(
     private readonly sessions: AuthSessionStore,
-    private readonly fetcher: typeof fetch = globalThis.fetch.bind(globalThis),
+    private readonly fetcher: typeof fetch = (...args) => globalThis.fetch(...args),
     private readonly baseUrl = API_BASE_URL,
     private readonly now: () => number = Date.now,
   ) {}

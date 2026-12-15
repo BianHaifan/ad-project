@@ -1,6 +1,7 @@
 import {useRef, useState, type FormEvent} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
 import {AuthApiError, authClient, type AuthClient} from '../api/authClient';
+import {DEMO_ADMIN_EMAIL, DEMO_PASSWORD, isDemoMode} from '../demo/config';
 
 type AdminAuthClient = Pick<AuthClient, 'signInAdmin'>;
 
@@ -73,6 +74,17 @@ export function AdminAuthPage({client = authClient}: {client?: AdminAuthClient})
         <button className="button primary wide" type="submit" disabled={submitting}>
           {submitting ? 'Signing in…' : 'Sign in to admin'}
         </button>
+        {isDemoMode() && (
+          <div className="demo-auth-box">
+            <small><b>Interactive Demo Mode:</b> Sign in immediately with the demo platform admin account.</small>
+            <div className="demo-auth-actions">
+              <button type="button" className="button soft" disabled={submitting} onClick={async () => {
+                await client.signInAdmin({email: DEMO_ADMIN_EMAIL, password: DEMO_PASSWORD, remember: false});
+                navigate('/admin/users', {replace: true});
+              }}>One-click Admin Demo</button>
+            </div>
+          </div>
+        )}
         <Link className="auth-link" to="/recruiter/sign-in">Go to recruiter workspace</Link>
       </form>
     </section>

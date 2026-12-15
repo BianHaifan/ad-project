@@ -1,3 +1,4 @@
+import './demo/bootstrap';
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
@@ -6,6 +7,7 @@ import {router} from './router';
 import './theme/global.css';
 import './theme/admin-enhancements.css';
 import './theme/recommendation-demo.css';
+import './theme/demo.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {queries: {retry: 1, staleTime: 15_000}},

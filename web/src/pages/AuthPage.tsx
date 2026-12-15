@@ -6,6 +6,7 @@ import {
   authClient,
   type AuthClient,
 } from '../api/authClient';
+import {DEMO_PASSWORD, DEMO_RECRUITER_EMAIL, isDemoMode} from '../demo/config';
 
 type AuthClientPort = Pick<AuthClient, 'signIn' | 'register'>;
 type FormField = 'fullName' | 'companyName' | 'email' | 'password' | 'confirmPassword' | 'acceptedTermsVersion';
@@ -140,6 +141,18 @@ export function AuthPage({mode, client = authClient}: {
         <button type="submit" className="button primary wide" disabled={loading}>
           {loading ? 'Please wait…' : mode === 'signin' ? 'Sign in' : 'Create account'}
         </button>
+        {isDemoMode() && mode === 'signin' && (
+          <div className="demo-auth-box">
+            <small><b>Interactive Demo Mode:</b> Enter any email &amp; 8+ char password, or launch directly:</small>
+            <div className="demo-auth-actions">
+              <button type="button" className="button soft" disabled={loading} onClick={async () => {
+                await client.signIn({email: DEMO_RECRUITER_EMAIL, password: DEMO_PASSWORD, remember: false});
+                nav('/recruiter/dashboard');
+              }}>One-click Recruiter Demo</button>
+              <Link className="button secondary" to="/admin/sign-in">Admin Portal</Link>
+            </div>
+          </div>
+        )}
         <Link className="auth-link" to={mode === 'signin' ? '/recruiter/create-account' : '/recruiter/sign-in'}>
           {mode === 'signin' ? 'New to HireX? Create recruiter account' : 'Already have an account? Sign in'}
         </Link>
